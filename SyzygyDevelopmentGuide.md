@@ -17,7 +17,7 @@ Once this is done, you can fetch the sources by doing:
 ```
 > mkdir Syzygy
 > cd Syzygy
-> C:\src\syzygy\foo>gclient config https://code.google.com/p/syzygy.git --name=src --unmanaged --deps-file=DEPS.syzygy
+> C:\src\syzygy\foo>gclient config https://github.com/google/syzygy.git --name=src --unmanaged --deps-file=DEPS.syzygy
 > gclient sync
 ```
 After this completes, you can open the main solution file at `src\syzygy\syzygy.sln` and build it.
