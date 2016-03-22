@@ -34,7 +34,7 @@ There's some restriction to this:
   * You binary should be a Win32 PE binary linked with the /PROFILE flag and statically linked to the CRT.
   * If you are instrumenting a Chrome build, you might run out of memory if you are using a 32 bits version of Windows, we recommend that you use Windows 7/8 x64.
   * Your binary should be compiled with level function linking enabled and buffer security checks disabled.
-  * The instrumenter requires to have the DIA SDK (msdia120.dll), it's installed by default with Visual Studio 2010 but we can't redistribute it. msdia120.dll is part of the C++ 2010 redistributable, but the path (C:\Program Files (x86)\Common Files\microsoft shared\VC) is not registered like with Visual Studio (C++). However, copying the msdia120.dll file to the instrumenter directory (or registering the path) should solve the problem.
+  * The instrumenter requires to have the DIA SDK (msdia120.dll), it's installed by default with Visual Studio 2013 but we can't redistribute it. msdia120.dll is part of the C++ 2013 redistributable, but the path (C:\Program Files (x86)\Common Files\microsoft shared\VC) is not registered like with Visual Studio (C++). However, copying the msdia120.dll file to the instrumenter directory (or registering the path) should solve the problem.
 
 The command line to do the instrumentation is the following:
 ```
