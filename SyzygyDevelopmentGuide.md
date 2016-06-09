@@ -11,16 +11,19 @@ This is pretty exacting business, so correctness and quality are very important 
 
 If you don't work for Google and want to contribute code to Syzygy, you'll need to sign the [individual](http://code.google.com/legal/individual-cla-v1.0.html) or the [corporate](http://code.google.com/legal/corporate-cla-v1.0.html) contributor license.
 
-Syzygy uses the same build tools as Chromium, so you'll need to set up the build environment as described in the [Chromium instructions](http://www.chromium.org/developers/how-tos/build-instructions-windows#TOC-Build-environment).  If you get build errors where 64-bit projects are skipped, it is likely because you failed to install "X64 Compilers and Tools" per the [Chromium instructions](http://www.chromium.org/developers/how-tos/build-instructions-windows#TOC-Build-environment).
+Check out and install the [depot_tools package](https://commondatastorage.googleapis.com/chrome-infra-docs/flat/depot_tools/docs/html/depot_tools_tutorial.html#_setting_up). This contains the custom tools necessary to check out and build Syzygy.
+
+If you're a Google employee you don't have to install the Visual Studio toolchain to build, you just need to follow the [Chromium instructions](https://chromium.googlesource.com/chromium/src/+/master/docs/windows_build_instructions.md#Google-employees) to get the toolchain automatically. You can still install the Visual Studio IDE if you want to use it for developing (but the compilation will still be done with the automatically installed toolchain).
+
+If you don't work for Google then you'll need to manually install [Visual Studio 2013 Update 5](https://www.visualstudio.com/downloads/download-visual-studio-vs), the community edition is enough.
 
 Once this is done, you can fetch the sources by doing:
 ```
 > mkdir Syzygy
 > cd Syzygy
-> C:\src\syzygy\foo>gclient config https://github.com/google/syzygy.git --name=src --unmanaged --deps-file=DEPS
-> gclient sync
+> fetch syzygy
 ```
-After this completes, you can open the main solution file at `src\syzygy\syzygy.sln` and build it.
+After this completes, you can now build with ninja (e.g. run 'ninja -C out\Release All' from the src/ directory to compile the whole project). Note that if you want to use Visual Studio as your IDE you'll need to edit your [syzygy.gyp_env file](https://github.com/google/syzygy/blob/master/syzygy.gyp_env.README), or simply set 'GYP_GENERATORS=ninja,msvs-ninja', after running 'gclient runhooks' you'll get a main solution file at `src\syzygy\syzygy.sln`.
 
 ## Coding Guidelines ##
 
