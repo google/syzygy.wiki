@@ -16,9 +16,9 @@ set _NT_SOURCE_PATH=SRV*%TEMP%\srcsrv
 mkdir %TEMP%\symbols\google
 mkdir %TEMP%\symbols\microsoft
 
-setx _NT_SYMBOL_PATH "SRV*%TEMP%\symbols\google*http://chromium-browser-symsrv.commondatastorage.googleapis.com;SRV*%TEMP%\symbols\microsoft*http://msdl.microsoft.com/download/symbols"
+setx _NT_SYMBOL_PATH "SRV*%TEMP%\symbols\google*https://chromium-browser-symsrv.commondatastorage.googleapis.com;SRV*%TEMP%\symbols\microsoft*https://msdl.microsoft.com/download/symbols"
 
-set _NT_SYMBOL_PATH=SRV*%TEMP%\symbols\google*http://chromium-browser-symsrv.commondatastorage.googleapis.com;SRV*%TEMP%\symbols\microsoft*http://msdl.microsoft.com/download/symbols
+set _NT_SYMBOL_PATH=SRV*%TEMP%\symbols\google*https://chromium-browser-symsrv.commondatastorage.googleapis.com;SRV*%TEMP%\symbols\microsoft*https://msdl.microsoft.com/download/symbols
 ```
 
 We like to use Windbg
@@ -91,7 +91,7 @@ Replace your original `chrome.dll` with the instrumented one, and make sure that
 
 **NOTE:** You can't instrument Debug builds right now due to incremental linking being enabled. Easiest is to use a Release build, but if you want a Debug build you have to disable incremental linking and enable profile information (`/PROFILE`). This is not directly supported right now, but you can get this behaviour through judicious GYP file tweaking.
 
-**NOTE:** SyzyASan doesn't support the Large Address Aware builds, you can use [editbin](http://msdn.microsoft.com/en-us/library/vstudio/d25ddyfc.aspx) to turn off this flag on chrome.exe.
+**NOTE:** SyzyASan doesn't support the Large Address Aware builds, you can use [editbin](https://msdn.microsoft.com/en-us/library/vstudio/d25ddyfc.aspx) to turn off this flag on chrome.exe.
 
 ## 4b. Get a build from the LKGR builder ##
 
