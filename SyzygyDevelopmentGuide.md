@@ -9,7 +9,7 @@ This is pretty exacting business, so correctness and quality are very important 
 
 ## Contribution ##
 
-If you don't work for Google and want to contribute code to Syzygy, you'll need to sign the [individual](http://code.google.com/legal/individual-cla-v1.0.html) or the [corporate](http://code.google.com/legal/corporate-cla-v1.0.html) contributor license.
+If you don't work for Google and want to contribute code to Syzygy, you'll need to sign the [individual](https://code.google.com/legal/individual-cla-v1.0.html) or the [corporate](https://code.google.com/legal/corporate-cla-v1.0.html) contributor license.
 
 Check out and install the [depot_tools package](https://commondatastorage.googleapis.com/chrome-infra-docs/flat/depot_tools/docs/html/depot_tools_tutorial.html#_setting_up). This contains the custom tools necessary to check out and build Syzygy.
 
@@ -28,21 +28,21 @@ After this completes, you can now build with ninja (e.g. run 'ninja -C out\Relea
 ## Coding Guidelines ##
 
   1. Your code must conform to the Chromium style guidelines, and more generally to the Google C++ and Python style guides:
-    * http://www.chromium.org/developers/coding-style
-    * http://google-styleguide.googlecode.com/svn/trunk/cppguide.xml
+    * https://www.chromium.org/developers/coding-style
+    * https://google-styleguide.googlecode.com/svn/trunk/cppguide.xml
     * https://google-styleguide.googlecode.com/svn/trunk/pyguide.html
   1. When in doubt follow the convention in use in a particular file or elsewhere in the repository.
   1. Your code should be tested by unit tests, and integration tests when appropriate. The Syzygy codebase is rigorously tested and observes strict coverage and testing standards. The continuous builder and integration tester is visible here:
-> > http://build.chromium.org/p/client.syzygy/waterfall
+> > https://build.chromium.org/p/client.syzygy/waterfall
   1. If you are contributing for the first time please take a moment to add your name to the AUTHORS.txt file in the root of the repository.
   1. All pre-submit checks must pass before committing the change. When uploading a CL these checks will be run automatically, and further directions provided. For more details see [review](#Review.md)
   1. All new code must be unittested. See the [testing](#Testing.md) section for details.
 
-New submissions will trigger the continuous builder on [Syzygy's buildbot](http://build.chromium.org/p/client.syzygy/waterfall), which will compile the new contribution, run a suite of tests on it, and generate a code coverage report. Build or test failures on the buildbot should be fixed immediately, either by reverting the change, or by submitting a fix as soon as possible.
+New submissions will trigger the continuous builder on [Syzygy's buildbot](https://build.chromium.org/p/client.syzygy/waterfall), which will compile the new contribution, run a suite of tests on it, and generate a code coverage report. Build or test failures on the buildbot should be fixed immediately, either by reverting the change, or by submitting a fix as soon as possible.
 
 ## Testing ##
 
-Syzygy requires all C++ code to have better than 60% unittest coverage, as measured by the Syzygy [coverage builder](http://chromegw.corp.google.com/i/client.syzygy/builders/Syzygy%20Coverage).
+Syzygy requires all C++ code to have better than 60% unittest coverage, as measured by the Syzygy [coverage builder](https://chromegw.corp.google.com/i/client.syzygy/builders/Syzygy%20Coverage).
 After every submission, look at the next coverage report (you should get an email when it completes).
 If the new code does not meet the coverage requirement, either revert the change, or submit a fix to improve the unittest coverage.
 
