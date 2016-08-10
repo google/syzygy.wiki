@@ -8,7 +8,7 @@ The typical SyzyASan workflow is the following:
   * Wait for a memory error to be found !
   * Report/fix the memory error.
 
-You can get the latest version of our tools [here](http://syzygy-archive.commondatastorage.googleapis.com/builds/official/f0332d538f3eb84c2a55a3d0506a4a0b58d1c09e/binaries.zip).
+You can get the latest version of our tools [here](https://syzygy-archive.commondatastorage.googleapis.com/builds/official/da2c31c5634ec66236ab5851a53c4497e2212bfc/binaries.zip).
 
 # How-to #
 
@@ -139,4 +139,4 @@ Go to https://code.google.com/p/syzygy/issues/list and report a new issue. Use t
 
 ### File a bug on Chromium. ###
 
-Go to http://crbug.com/new and fill a new bug. Paste the full SyzyASan report into it and indicate which version of Chrome (or Chromium) you are using. Please provide as much information as possible to help us to reproduce the bug. Please put syzygy-team@chromium.org in copy to this bug report.
+Go to https://crbug.com/new and fill a new bug. Paste the full SyzyASan report into it and indicate which version of Chrome (or Chromium) you are using. Please provide as much information as possible to help us to reproduce the bug. Please put syzygy-team@chromium.org in copy to this bug report.
