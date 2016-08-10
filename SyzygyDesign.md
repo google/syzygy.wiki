@@ -17,23 +17,23 @@ As a secondary goal, Syzygy aims to reduce the working set contribution from ima
 
 The default symbol ordering chosen by the Microsoft Visual Studio linker does not take execution order into account, so the symbol ordering is effectively random with respect to the execution order. This causes a lot of unnecessary and awkwardly shaped paging traffic on cold start, and results in poor locality of code and data within each page in the image. The poor locality, in turn, results in a working set that's larger than necessary and an elevated rate of minor page faults.
 
-Aside from improving on cold start times and working set density, improving the executable layout can also improve cache efficiencies for the [TLB](http://en.wikipedia.org/wiki/Translation_lookaside_buffer), instruction and data caches.
+Aside from improving on cold start times and working set density, improving the executable layout can also improve cache efficiencies for the [TLB](https://en.wikipedia.org/wiki/Translation_lookaside_buffer), instruction and data caches.
 
 Developers on both the Open Office and the Firefox projects have noticed lately that paging traffic is a large contributor to cold start launch times, and have spent some time trying to analyze and optimize this.
 
 See e.g. these two pages:
   * [Open Office - reorder symbols for libraries](http://wiki.services.openoffice.org/wiki/Performance/Reorder_Symbols_For_Libraries).
-  * [Firefox - Windows sucks at memory-mapped IO](http://blog.mozilla.com/tglek/2010/04/19/windows-sucks-at-memory-mapped-io-during-startup/).
+  * [Firefox - Windows sucks at memory-mapped IO](https://blog.mozilla.com/tglek/2010/04/19/windows-sucks-at-memory-mapped-io-during-startup/).
 
 Both Firefox and Open Office have been down essentially the same path, they've:
   1. found paging traffic to be a large contributor to cold start launch times.
-  1. used existing tools, such as [Xperf](http://msdn.microsoft.com/en-us/performance/cc825801.aspx), to look at the shape and volume of the paging traffic.
+  1. used existing tools, such as [Xperf](https://msdn.microsoft.com/en-us/performance/cc825801.aspx), to look at the shape and volume of the paging traffic.
   1. used the Visual C++ compiler's profile hook to gather information about execution order.
   1. used the Visual Studio linker to reorder the binaries by passing it an ordering file to the **/order** flag.
 
-Both projects have abandoned this as they haven't been able to demonstrate an appreciable improvement in paging traffic or cold start times through this approach. See the [caveats section](#Caveats.md) for a discussion of why this approach is non-viable. However, the Firefox project has made [some strides on Linux](http://blog.mozilla.com/tglek/2010/04/12/squeezing-every-last-bit-of-performance-out-of-the-linux-toolchain/), where [Taras Glek](http://blog.mozilla.com/tglek/) wrote [Icegrind](http://blog.mozilla.com/tglek/2010/04/07/icegrind-valgrind-plugin-for-optimizing-cold-startup/), a plugin to Valgrind that records information about the code and data accessed during Firefox startup. Taras has been able to show a 28% startup time improvement for Firefox on Linux, which demonstrates what can be accomplished with accurate data and full control of ordering.
+Both projects have abandoned this as they haven't been able to demonstrate an appreciable improvement in paging traffic or cold start times through this approach. See the [caveats section](#Caveats.md) for a discussion of why this approach is non-viable. However, the Firefox project has made [some strides on Linux](https://blog.mozilla.com/tglek/2010/04/12/squeezing-every-last-bit-of-performance-out-of-the-linux-toolchain/), where [Taras Glek](https://blog.mozilla.com/tglek/) wrote [Icegrind](https://blog.mozilla.com/tglek/2010/04/07/icegrind-valgrind-plugin-for-optimizing-cold-startup/), a plugin to Valgrind that records information about the code and data accessed during Firefox startup. Taras has been able to show a 28% startup time improvement for Firefox on Linux, which demonstrates what can be accomplished with accurate data and full control of ordering.
 
-Microsoft has been reordering the Windows system and application binaries to optimize them for paging reduction, using a toolset reported to be derived from and/or built on top of the [Vulcan research project](http://research.microsoft.com/pubs/69850/tr-2001-50.pdf). Relatively little else is known about the tools or the methods they use. Looking at Windows system binaries like **ntoskrnl.exe**, it's apparent that their layout doesn't correspond with the Visual Studio toolchain's defaults, and their respective symbol files contain [OMAP re-mapping information](http://msdn.microsoft.com/en-us/library/bb870605(VS.85).aspx). The Microsoft [Binary Technologies Projects](http://www.microsoft.com/windows/cse/bit_projects.mspx) may be involved in this.
+Microsoft has been reordering the Windows system and application binaries to optimize them for paging reduction, using a toolset reported to be derived from and/or built on top of the [Vulcan research project](https://research.microsoft.com/pubs/69850/tr-2001-50.pdf). Relatively little else is known about the tools or the methods they use. Looking at Windows system binaries like **ntoskrnl.exe**, it's apparent that their layout doesn't correspond with the Visual Studio toolchain's defaults, and their respective symbol files contain [OMAP re-mapping information](https://msdn.microsoft.com/en-us/library/bb870605(VS.85).aspx). The Microsoft [Binary Technologies Projects](https://microsoft.com/windows/cse/bit_projects.mspx) may be involved in this.
 
 ## Overview ##
 
@@ -63,7 +63,7 @@ Here are two graphs illustrating the page fault patterns in chrome.dll before an
 
 ### Page faults before reordering. ###
 
-<img src='http://sawbuck.googlecode.com/files/graph-before.png' width='100%' />
+<img src='https://sawbuck.googlecode.com/files/graph-before.png' width='100%' />
 
 ### Page faults after reordering. ###
 
@@ -108,7 +108,7 @@ The rest of this section is a discussion of these in turn.
 
 In order to capture accurate data about in which order functions are invoked, the **instrumenter** injects instrumentation code into the binary.
 This is done by:
-  * Injecting a new [import table entry](http://en.wikipedia.org/wiki/Portable_executable#Import_Table) for the **calltrace profiler** into the binary.
+  * Injecting a new [import table entry](https://en.wikipedia.org/wiki/Portable_executable#Import_Table) for the **calltrace profiler** into the binary.
   * Locating every function block in the original binary.
   * For each function "foo", create a profiling thunk "foo\_thunk".
   * Append all the "foo\_thunk" thunks to the binary.
@@ -149,13 +149,13 @@ Both cases can be covered by heuristics or by implementing full data flow analys
 
 ##### In memory representation #####
 
-The in-memory representation of the binary PE image decomposition is an instance of the [BlockGraph class](http://code.google.com/p/sawbuck/source/browse/trunk/syzygy/core/block_graph.h). The image contains a set of blocks where each block points to its object code in the original image and has a set of references. Each such reference has a source block offset, a size, a type (Absolute, PC-relative, etc), a destination block and index.
+The in-memory representation of the binary PE image decomposition is an instance of the [BlockGraph class](https://code.google.com/p/sawbuck/source/browse/trunk/syzygy/core/block_graph.h). The image contains a set of blocks where each block points to its object code in the original image and has a set of references. Each such reference has a source block offset, a size, a type (Absolute, PC-relative, etc), a destination block and index.
 
 This is a decent level of abstraction for the purpose, and has the advantage that it's architecture independent, so the same level of abstraction could be used to manipulate binaries on other architectures e.g. ARM.
 
 ### Ordering Generation ###
 
-The **calltrace profiler** writes the calltrace event stream to a binary log file using [Event Tracing for Windows](http://msdn.microsoft.com/en-us/library/bb968803(VS.85).aspx), where each log record contains a batch of {function address, time of entry} events. This log, combined with events from an [NT Kernel Logger session](http://msdn.microsoft.com/en-us/library/aa363691(VS.85).aspx) which provides information about processes, threads, and module load/unload events, is processed by the **order generator**. The two log streams combined contain sufficient information to resolve absolute addresses in the log to a function address within a module. Through the process/thread affinity, it's also possible to infer whether a function entry occurred in a Chrome renderer or browser process if so desired.
+The **calltrace profiler** writes the calltrace event stream to a binary log file using [Event Tracing for Windows](https://msdn.microsoft.com/en-us/library/bb968803(VS.85).aspx), where each log record contains a batch of {function address, time of entry} events. This log, combined with events from an [NT Kernel Logger session](https://msdn.microsoft.com/en-us/library/aa363691(VS.85).aspx) which provides information about processes, threads, and module load/unload events, is processed by the **order generator**. The two log streams combined contain sufficient information to resolve absolute addresses in the log to a function address within a module. Through the process/thread affinity, it's also possible to infer whether a function entry occurred in a Chrome renderer or browser process if so desired.
 
 The **order generator** distills this information, applies an ordering strategy, and writes a file that specifies the ordering to apply.
 The current ordering used is "first order of appearance", which is optimal for cold start paging patterns, but this will be refined over time.
@@ -174,13 +174,13 @@ Recomposition of the reordered PE image is the process of:
 
 The symbol updating involves adding two address relocation streams to the PDB file. The two streams are the **OmapTo** and the **OmapFrom** streams which contain forward and backward mappings between addresses in the original and reordered binary.
 
-This is primarily tedious because the PDB file format is undocumented. However, the [Common Compiler Infrastructure](http://ccimetadata.codeplex.com/) project, a Microsoft open source project, has shed light on the PDB file format and the structures involved in describing Omap data. From examination of some of that code, it appears that adding the Omap data to the PDB file involves adding the two new streams to the Pdb file and updating the DbiDbg header in the Dbi info stream.
+This is primarily tedious because the PDB file format is undocumented. However, the [Common Compiler Infrastructure](https://ccimetadata.codeplex.com/) project, a Microsoft open source project, has shed light on the PDB file format and the structures involved in describing Omap data. From examination of some of that code, it appears that adding the Omap data to the PDB file involves adding the two new streams to the Pdb file and updating the DbiDbg header in the Dbi info stream.
 
 The PDB file format is much like compound documents in that each PDB file contains multiple streams of distinct information. The streams are however not hierarchical, nor named, as in compound documents, but rather are referred by their ordinal number. The OmapTo and OmapFrom address maps are stored in two distinct streams, and their respective stream numbers are stored in a DbiDbg Header. This structure seems to appear at the end of the Dbi information stream, which itself has a fixed stream number, and is a concatenation of parts described by fields in the Dbi header.
 
 Here are links to the description of the Dbi header and the optional dbg header:
-  1. [Dbi Header](http://ccimetadata.codeplex.com/SourceControl/changeset/view/52123#96530)
-  1. [DbiDbg Header](http://ccimetadata.codeplex.com/SourceControl/changeset/view/52123#96529)
+  1. [Dbi Header](https://ccimetadata.codeplex.com/SourceControl/changeset/view/52123#96530)
+  1. [DbiDbg Header](https://ccimetadata.codeplex.com/SourceControl/changeset/view/52123#96529)
 
 ## Caveats ##
 
@@ -191,7 +191,7 @@ The Visual C++ toolchain is used in a mode called "link time code generation" wh
 After attempting to use the Visual C++ profile hook and analyzing the results, it became apparent that this approach is non-viable for several reasons:
   * The Visual Studio link time code generation is perturbed by the presence of the profiling code. Building the 437 release branch of Chrome with and without profiling, then comparing the symbols in the two binaries showed that the profiled binary contained approximately 5000 extra symbols. There were also some 1943 symbols in the original binary that didn't appear in the profiled one.
   * The profiling hook is only inserted in code compiled with the requisite compiler flag. This excludes code linked from libraries such as the Microsoft-supplied CRT, import thunks etc.
-  * The Visual Studio linker has severe limitations on which symbols it will order through the [/ORDER](http://msdn.microsoft.com/en-us/library/00kh39zz(VS.71).aspx) flag. The linker will only order "public" symbols, which means that static functions, compiler generated initializers and import thunks cannot be ordered through this method. Additionally, only symbols in object files compiled with the [\*/Gy\* Enable Function-Level Linking"](http://msdn.microsoft.com/en-us/library/xsa71f43(VS.80).aspx) flag can be ordered. This excludes the Microsoft-supplied CRT. Another limitation is that linker simply crashes if the name of the function in the supplied order file is very long (> 2500 chars). STL is known to produce very long function names.
+  * The Visual Studio linker has severe limitations on which symbols it will order through the [/ORDER](https://msdn.microsoft.com/en-us/library/00kh39zz(VS.71).aspx) flag. The linker will only order "public" symbols, which means that static functions, compiler generated initializers and import thunks cannot be ordered through this method. Additionally, only symbols in object files compiled with the [\*/Gy\* Enable Function-Level Linking"](https://msdn.microsoft.com/en-us/library/xsa71f43(VS.80).aspx) flag can be ordered. This excludes the Microsoft-supplied CRT. Another limitation is that linker simply crashes if the name of the function in the supplied order file is very long (> 2500 chars). STL is known to produce very long function names.
 
 Between the measurement error and the ordering restrictions, it's not surprising that the results are lackluster.
 
