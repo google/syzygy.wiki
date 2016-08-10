@@ -1,6 +1,6 @@
 # PDB File Format #
 
-The purpose of this document is to describe the content of the [PDB File Format](http://msdn.microsoft.com/en-us/library/yd4f8bd1.aspx). The structure of the PDB enclosure (which is a Multi-Stream File or MSF) will not be described in detail in this document, which will focus on the contents of the streams.
+The purpose of this document is to describe the content of the [PDB File Format](https://msdn.microsoft.com/en-us/library/yd4f8bd1.aspx). The structure of the PDB enclosure (which is a Multi-Stream File or MSF) will not be described in detail in this document, which will focus on the contents of the streams.
 
 ## Streams with fixed index. ##
 
@@ -14,7 +14,7 @@ Contains the PDB header and the list of named streams.
 
 ### Stream #2 : TPI (Type info) ###
 
-[This article](http://moyix.blogspot.ca/2007/10/types-stream.html) discusses the contents of this stream. The document "Microsoft Symbol and Type Information" (see references) is really useful for understanding the contents of this stream.
+[This article](https://moyix.blogspot.ca/2007/10/types-stream.html) discusses the contents of this stream. The document "Microsoft Symbol and Type Information" (see references) is really useful for understanding the contents of this stream.
 
 ### Stream #3 : DBI (Debug Info) ###
 
@@ -279,4 +279,4 @@ Finally, for each public symbol, ordered address in the image:<br>
 <h2>References</h2>
 
 <ul><li><a href='http://www.openwatcom.org/ftp/devel/docs/CodeView.pdf'>Microsoft Symbol and Type Information</a>.<br>
-</li><li><a href='http://www.codeproject.com/Articles/37456/How-To-Inspect-the-Content-of-a-Program-Database-P'>How to Inspect the Content of a Program Database (PDB) File</a>.
+</li><li><a href='https://www.codeproject.com/Articles/37456/How-To-Inspect-the-Content-of-a-Program-Database-P'>How to Inspect the Content of a Program Database (PDB) File</a>.
