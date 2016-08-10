@@ -16,12 +16,13 @@ You can get the latest version of our tools [here](http://syzygy-archive.commond
 
 ### Instrument chrome.dll, chrome\_child.dll and pdf.dll ###
 
-  1. Set the following environment variables:
-    * GYP\_GENERATORS=ninja
-    * GYP\_DEFINES=syzyasan=1 win\_z7=1 chromium\_win\_pch=0 component=static\_library your\_other\_gyp\_defines `[1]`
-  1. Do a glient sync/runhooks or just a "python build\gyp\_chromium" in order to regenerate the projects.
-  1. Compile the "All\_syzygy" target ("ninja -C out\Release All\_syzygy").
-  1. Extract out\Release\syzygy\chrome.7z to the location of your choice, put the symbols of the instrumented binaries (out\Release\syzygy\`*`.pdb) next to them and you're done.
+  1. Use the following GN arguments:
+    * disable_precompiled_headers = true
+    * is_debug = false
+    * is_syzyasan = true
+    * target_cpu = "x86"
+  1. Compile the "All\_syzygy" target.
+  1. Extract {out_dir}\syzygy\chrome.7z to the location of your choice, put the symbols of the instrumented binaries (out\Release\syzygy\`*`.pdb) next to them and you're done.
   1. You can test the instrumentation by running the logger (see section below) and navigating to chrome://crash/heap-overflow, you should get a crash report in the logger's console.
 
 `[1]` component=shared\_library and disable\_nacl=1 are not supported yet.
