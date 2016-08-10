@@ -14,7 +14,7 @@ You can get the latest version of our tools [here](http://syzygy-archive.commond
 
 ## Do the instrumentation. ##
 
-### Instrument chrome.dll, chrome\_child.dll and pdf.dll ###
+### Instrument chrome.dll, chrome\_child.dll ###
 
   1. Use the following GN arguments:
     * disable_precompiled_headers = true
