@@ -53,7 +53,7 @@ Any significant feature addition must additionally be tested by an integration t
 ## Review ##
 
 Before being accepted into the codebase your contribution must be uploaded to
-the Rietveld code review website at codereview.appspot.com, and reviewed by a
+the Rietveld code review website at codereview.chromium.org, and reviewed by a
 member of the Syzygy team. Try to find an appropriate reviewer by looking at the
 most recent activity in that part of the repository. If in doubt contact the
 team mailing list at syzygy-team@chromium.org.
