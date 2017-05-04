@@ -17,7 +17,6 @@ You can get the latest version of our tools [here](https://syzygy-archive.common
 ### Instrument chrome.dll, chrome\_child.dll ###
 
   1. Use the following GN arguments:
-    * disable_precompiled_headers = true
     * is_debug = false
     * is_syzyasan = true
     * target_cpu = "x86"
