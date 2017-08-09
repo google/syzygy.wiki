@@ -63,11 +63,11 @@ Here are two graphs illustrating the page fault patterns in chrome.dll before an
 
 ### Page faults before reordering. ###
 
-<img src='https://sawbuck.googlecode.com/files/graph-before.png' width='100%' />
+<img src='images/graph-before.png' width='100%' />
 
 ### Page faults after reordering. ###
 
-<img src='http://sawbuck.googlecode.com/files/graph-after.png' width='100%' />
+<img src='images/graph-after.png' width='100%' />
 
 In the version of chrome.dll under inspection here, code occupies relative addresses 0x00000000 through 0x00E66200; notice how the page fault pattern in that range of addresses is a pleasing, monotonically increasing pattern. The upper half of the latter image still contains the same random pattern, as data has not been reordered.
 
